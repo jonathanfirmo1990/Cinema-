@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineLocal</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0d1b2a; color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
+    header, footer { display: flex; justify-content: space-between; align-items: center; background: #0b132b; padding: 15px 40px; border-bottom: 1px solid #1c2541; }
+    footer { justify-content: center; font-size: 0.85rem; color: #8892b0; margin-top: auto; }
+    .logo { font-size: 1.5rem; font-weight: bold; color: #48cae4; }
+    nav a { color: #fff; text-decoration: none; cursor: pointer; font-weight: 500; }
+    nav a:hover { color: #48cae4; }
+    main { flex: 1; padding: 30px 40px; max-width: 1300px; margin: 0 auto; width: 100%; }
+    .cinema-banner { background: linear-gradient(135deg, #b7094c, #890339); text-align: center; padding: 18px; border-radius: 8px; margin-bottom: 30px; }
+    .movie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .movie-card { background: #112240; border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.2s; box-shadow: 0 6px 16px rgba(0,0,0,0.5); }
+    .movie-card:hover { transform: translateY(-6px); }
+    .movie-card img { width: 100%; height: 380px; object-fit: cover; }
+    .movie-info { padding: 16px; }
+    .movie-info h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .movie-info p { font-size: 0.85rem; color: #8892b0; }
+    
+    #details-view { display: none; gap: 40px; background: #112240; padding: 30px; border-radius: 12px; align-items: center; }
+    #details-view img { width: 300px; height: 420px; object-fit: cover; border-radius: 8px; }
+    .details-info { display: flex; flex-direction: column; gap: 15px; }
+    .details-info h2 { font-size: 2rem; }
+    .details-info p { color: #8892b0; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">CineLocal</div>
+    <nav><a onclick="alternarTela('home')">Início</a></nav>
+  </header>
+
+  <main>
+    <div id="home-view">
+      <div class="cinema-banner"><h1>CINEMA</h1></div>
+      <section class="movie-grid">
+        <div class="movie-card" onclick="mostrarFilme('homem-ferro')">
+          <img src="homem de ferro.jpg" alt="Homem de Ferro">
+          <div class="movie-info"><h3>Homem de Ferro</h3><p>Ficção Científica • 2h 06min</p></div>
+        </div>
+        <div class="movie-card" onclick="mostrarFilme('doutor-estranho')">
+          <img src="doutor estranho.jpg" alt="Doutor Estranho">
+          <div class="movie-info"><h3>Doutor Estranho</h3><p>Ficção Científica • 1h 55min</p></div>
+        </div>
+        <div class="movie-card" onclick="mostrarFilme('spiderman-3')">
+          <img src="Spider-Man_3.jpg" alt="Spider-Man 3">
+          <div class="movie-info"><h3>Spider-Man 3</h3><p>Ficção Científica • 2h 19min</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="details-view">
+      <img id="detalhe-img" alt="Capa">
+      <div class="details-info">
+        <h2 id="detalhe-titulo"></h2>
+        <p><strong>Sinopse:</strong> <span id="detalhe-sinopse"></span></p>
+        <p><strong>Gênero:</strong> <span id="detalhe-genero"></span></p>
+        <p><strong>Duração:</strong> <span id="detalhe-duracao"></span></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 CineLocal. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const filmes = {
+      'homem-ferro': { titulo: 'Homem de Ferro', sinopse: 'Tony Stark é um industrial bilionário e inventor brilhante que constrói uma armadura de alta tecnologia para escapar do cativeiro.', genero: 'Ficção Científica / Ação', duracao: '2h 06min', img: 'homem de ferro.jpg' },
+      'doutor-estranho': { titulo: 'Doutor Estranho', sinopse: 'Após um acidente que destrói suas mãos, um neurocirurgião busca cura e descobre poderes mágicos.', genero: 'Ficção Científica / Aventura', duracao: '1h 55min', img: 'doutor estranho.jpg' },
+      'spiderman-3': { titulo: 'Spider-Man 3', sinopse: 'Peter Parker ganha um traje sombrio e enfrenta novos desafios e conflitos internos.', genero: 'Ficção Científica / Ação', duracao: '2h 19min', img: 'Spider-Man_3.jpg' }
+    };
+
+    function mostrarFilme(id) {
+      const f = filmes[id];
+      document.getElementById('detalhe-titulo').innerText = f.titulo;
+      document.getElementById('detalhe-sinopse').innerText = f.sinopse;
+      document.getElementById('detalhe-genero').innerText = f.genero;
+      document.getElementById('detalhe-duracao').innerText = f.duracao;
+      document.getElementById('detalhe-img').src = f.img;
+      alternarTela('details');
+    }
+
+    function alternarTela(tela) {
+      document.getElementById('home-view').style.display = tela === 'home' ? 'block' : 'none';
+      document.getElementById('details-view').style.display = tela === 'details' ? 'flex' : 'none';
+    }
+  </script>
+</body>
+</html>

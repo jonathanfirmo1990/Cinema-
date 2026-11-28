@@ -1,0 +1,99 @@
+/* Reseta margens e define o layout básico */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #0d1b2a;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Cabeçalho e Rodapé */
+.header, .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0b132b;
+  padding: 15px 40px;
+  border-top: 1px solid #1c2541;
+  border-bottom: 1px solid #1c2541;
+}
+
+.footer { justify-content: center; font-size: 0.85rem; color: #8892b0; }
+
+.header .logo { font-size: 1.5rem; font-weight: bold; color: #48cae4; }
+.header .nav a { color: #fff; text-decoration: none; font-weight: 500; }
+.header .nav a:hover { color: #48cae4; }
+
+/* Conteúdo Principal */
+.content {
+  flex: 1;
+  padding: 30px 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Banner "CINEMA" */
+.cinema-banner {
+  background: linear-gradient(135deg, #b7094c, #890339);
+  text-align: center;
+  padding: 18px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(183, 9, 76, 0.4);
+}
+.cinema-banner h1 { font-size: 1.8rem; letter-spacing: 3px; text-transform: uppercase; }
+
+/* Grade de Filmes (3 colunas lado a lado) */
+.movie-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+/* Cartão do Filme */
+.movie-card {
+  background-color: #112240;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s;
+}
+.movie-card:hover { transform: translateY(-6px); }
+
+.poster-link { display: block; height: 380px; }
+.poster-link img { width: 100%; height: 100%; object-fit: cover; }
+
+.movie-info { padding: 16px; text-align: left; }
+.movie-info h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.movie-info p { font-size: 0.85rem; color: #8892b0; }
+
+/* Página de Detalhes do Filme */
+.movie-details {
+  display: flex;
+  gap: 40px;
+  background-color: #112240;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  align-items: center;
+}
+
+.movie-details img {
+  width: 300px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.details-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.details-info h2 { font-size: 2rem; color: #ffffff; }
+.details-info p { color: #8892b0; line-height: 1.6; }
